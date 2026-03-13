@@ -1,0 +1,50 @@
+// client/src/services/clientService.js
+
+import api from './api';
+
+const clientService = {
+  // Get all clients
+  getClients: async (params = {}) => {
+    const queryString = new URLSearchParams(params).toString();
+    const response = await api.get(`/clients${queryString ? `?${queryString}` : ''}`);
+    return response.data;
+  },
+
+  // Get single client
+  getClient: async (id) => {
+    const response = await api.get(`/clients/${id}`);
+    return response.data;
+  },
+
+  // Create client
+  createClient: async (clientData) => {
+    const response = await api.post('/clients', clientData);
+    return response.data;
+  },
+
+  // Update client
+  updateClient: async (id, clientData) => {
+    const response = await api.put(`/clients/${id}`, clientData);
+    return response.data;
+  },
+
+  // Delete client
+  deleteClient: async (id) => {
+    const response = await api.delete(`/clients/${id}`);
+    return response.data;
+  },
+
+  // Add note to client
+  addClientNote: async (id, note) => {
+    const response = await api.post(`/clients/${id}/notes`, { note });
+    return response.data;
+  },
+
+  // Get client stats
+  getClientStats: async () => {
+    const response = await api.get('/clients/stats/overview');
+    return response.data;
+  }
+};
+
+export default clientService;
